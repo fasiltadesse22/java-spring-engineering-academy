@@ -17,9 +17,13 @@
       "projectStatus": "BUILD-VERIFIED / RUNTIME-VERIFIED",
       "manuscript": "docs/lessons/1.1.1-source-compilation-launch.md",
       "evidence": "docs/evidence/1.1.1-E01.md",
-      "academyStatus": "Authored; verify actual CI and merge; no self-referential future SHA",
+      "academyStatus": "BUILD-VERIFIED / DESKTOP-BROWSER-VERIFIED / MERGED; post-merge documentation records lesson merge SHA, not its own SHA",
       "learnerMastery": "UNASSESSED",
-      "nextPart": "1.1.2"
+      "nextPart": "1.1.2",
+      "academyMergeSha": "0b2dc898695b1c208ff4295a50a11aef96c60e80",
+      "academyVerifiedHead": "af9f2682749c86a3057e0216b1e17babd0c45321",
+      "academyPR": "https://github.com/fasiltadesse22/java-spring-engineering-academy/pull/4",
+      "academyCI": "https://github.com/fasiltadesse22/java-spring-engineering-academy/actions/runs/47684710253"
     }
   ]
 }
