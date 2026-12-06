@@ -1,1 +1,25 @@
-{"schemaVersion":1,"lessons":[]}
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "1.1.1",
+      "roadmap": "V5.0",
+      "blueprint": "1.1 V1.0",
+      "classification": [
+        "A",
+        "B",
+        "D"
+      ],
+      "projectInherited": "EMPTY; README anchor 1fda6c188555b276132772daf864f1dc65edfb1f",
+      "projectSha": "78084151efd70216b50a6e9964ea5ed984411c3c",
+      "projectPR": "https://github.com/fasiltadesse22/facilityflow-platform/pull/1",
+      "projectCI": "https://github.com/fasiltadesse22/facilityflow-platform/actions/runs/47684022321",
+      "projectStatus": "BUILD-VERIFIED / RUNTIME-VERIFIED",
+      "manuscript": "docs/lessons/1.1.1-source-compilation-launch.md",
+      "evidence": "docs/evidence/1.1.1-E01.md",
+      "academyStatus": "Authored; verify actual CI and merge; no self-referential future SHA",
+      "learnerMastery": "UNASSESSED",
+      "nextPart": "1.1.2"
+    }
+  ]
+}
