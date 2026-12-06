@@ -1,6 +1,6 @@
 # Java & Spring Engineering Academy
 
-An independent React/TypeScript visual textbook for the Production Java & Spring Engineering roadmap. The initial release is a roadmap reader, not a completed course.
+An independent React/TypeScript visual textbook for the Production Java & Spring Engineering roadmap. The current release is a roadmap and Cluster 1.1 blueprint reader, not a completed course.
 
 ## Local development
 
@@ -29,6 +29,6 @@ Desktop Chromium is the browser gate. The e2e suite checks full roadmap renderin
 
 - Curriculum authority: docs/roadmap/MASTER_ROADMAP_V5.md.
 - Independent engineering project: https://github.com/fasiltadesse22/facilityflow-platform.
-- This is the roadmap UI only; no chapter/lesson/blueprint, FacilityFlow baseline or evidence status has been created.
+- Cluster 1.1 blueprint: [canonical scope](docs/blueprints/CLUSTER_1_1_JAVA_EXECUTION_BLUEPRINT_V1.md). The UI derives chapter/part navigation from that Markdown. Blueprint part IDs are distinct from roadmap scope anchors; no authored lessons, FacilityFlow baseline or lab evidence have been created by this release. Execution contract and governance are prerequisites to first lesson.
 - Dependency manifest/lockfile derived from the inspected Distributed Systems academy package and lockfile (root name changed, scripts scoped to this reader). Future dependency changes require lockfile and verification.
 - Preserve canonical roadmap content, separate authored status from curriculum scope and retain project/evidence authority.
