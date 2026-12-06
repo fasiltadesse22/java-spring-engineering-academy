@@ -5,6 +5,8 @@ import { anchorForLine, roadmap, roadmapText, sourceLines, searchRoadmap } from 
 
 import { blueprint, searchBlueprint } from './blueprint';
 import BlueprintReader from './BlueprintReader';
+import {lessons,getLesson,searchLessons} from './lessonRegistry';
+import LessonReader from './LessonReader';
 
 const github = 'https://github.com/fasiltadesse22/java-spring-engineering-academy';
 type Theme = 'light' | 'dark';
@@ -32,8 +34,9 @@ export default function App() {
   const [expanded,setExpanded] = useState<Set<string>>(()=>new Set(['1']));
   const [openClusters,setOpenClusters] = useState<Set<string>>(()=>new Set());
   const [openChapters,setOpenChapters] = useState<Set<string>>(()=>new Set(['C01']));
+  const selectedLesson=active.startsWith('#lesson-')?getLesson(active.slice('#lesson-'.length)):undefined;
   const blueprintView = active.startsWith('#blueprint-');
-  const results = useMemo(()=>{const r=searchRoadmap(query),b=searchBlueprint(query); return blueprintView?[...b,...r]:[...r,...b];},[query,blueprintView]);
+  const results = useMemo(()=>{const r=searchRoadmap(query),b=searchBlueprint(query); const l=searchLessons(query);return blueprintView?[...l,...b,...r]:[...l,...r,...b];},[query,blueprintView]);
   useEffect(()=>{
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('academy-theme',theme); } catch { /* storage unavailable */ }
@@ -48,7 +51,7 @@ export default function App() {
         setExpanded(old=>new Set([...old,id]));
         if(hash.startsWith('#scope-') && match[2]) setOpenClusters(old=>new Set([...old,id+'.'+match[2]]));
       }
-      const chapter=blueprint.chapters.find(c=>c.href===hash||c.parts.some(p=>p.href===hash));
+      const chapter=blueprint.chapters.find(c=>c.href===hash||c.parts.some(p=>p.href===hash||'#lesson-'+p.id===hash));
       if(chapter) setOpenChapters(old=>new Set([...old,chapter.id]));
     };
     sync(); window.addEventListener('hashchange',sync);
@@ -69,11 +72,11 @@ export default function App() {
           <a className={navClass('#section-1')} href="#section-1" onClick={navigate}>Master roadmap <span className="nav-version">V5</span></a>
           <a className={navClass('#section-5')} href="#section-5" onClick={navigate}>Dependency &amp; effort overview</a>
           <a className={navClass('#blueprint-1.1')} href="#blueprint-1.1" onClick={navigate}>Cluster 1.1 blueprint <span className="nav-version">V1</span></a>
-          {blueprintView&&<div className="blueprint-tree" aria-label="Blueprint contents">{blueprint.chapters.map(chapter=><div key={chapter.id}>
+          {(blueprintView||selectedLesson)&&<div className="blueprint-tree" aria-label="Blueprint contents">{blueprint.chapters.map(chapter=><div key={chapter.id}>
             <div className="tree-row"><button className="tree-toggle" type="button" aria-label={(openChapters.has(chapter.id)?'Collapse':'Expand')+' chapter '+chapter.id} aria-expanded={openChapters.has(chapter.id)} onClick={()=>toggle(chapter.id,setOpenChapters)}>{openChapters.has(chapter.id)?'⌄':'›'}</button><a className={navClass(chapter.href)} href={chapter.href} onClick={navigate}><span className="tree-id">{chapter.id}</span>{chapter.title}</a></div>
-            {openChapters.has(chapter.id)&&<div className="tree-children">{chapter.parts.map(part=><a className={navClass(part.href)} key={part.id} href={part.href} onClick={navigate}><span className="tree-id">{part.id}</span>{part.title}</a>)}</div>}
+            {openChapters.has(chapter.id)&&<div className="tree-children">{chapter.parts.map(part=>{const lesson=getLesson(part.id);return <div key={part.id}><a className={navClass(part.href)} href={part.href} onClick={navigate}><span className="tree-id">{part.id}</span>{part.title}</a>{lesson&&<a className={navClass(lesson.href)+' authored-link'} href={lesson.href} onClick={navigate}>Read lesson {lesson.id} →</a>}</div>;})}</div>}
           </div>)}<div className="blueprint-section-links">{blueprint.sections.map(s=><a className={navClass(s.href)} key={s.id} href={s.href} onClick={navigate}>{s.title}</a>)}</div></div>}
-          <p className="nav-label">PHASES &amp; CLUSTERS</p>
+          <p className="nav-label">AUTHORED LESSONS</p>{lessons.map(l=><a className={navClass(l.href)} href={l.href} onClick={navigate} key={l.id}><span className="tree-id">{l.id}</span>{l.title}</a>)}<p className="nav-label">PHASES &amp; CLUSTERS</p>
           {roadmap.phases.map(phase=><div className="phase-nav" key={phase.id}>
             <div className="tree-row"><button className="tree-toggle" type="button" aria-label={(expanded.has(phase.id)?'Collapse':'Expand')+' phase '+phase.id} aria-expanded={expanded.has(phase.id)} onClick={()=>toggle(phase.id,setExpanded)}>{expanded.has(phase.id)?'⌄':'›'}</button><a className={navClass(phase.href)} href={phase.href} onClick={navigate}><span className="tree-id">{phase.id}</span>{phase.title}</a></div>
             {expanded.has(phase.id)&&<div className="tree-children">{phase.clusters.map(cluster=><div key={cluster.id}>
@@ -86,12 +89,12 @@ export default function App() {
           {roadmap.sections.filter(s=>s.id!=='1'&&s.id!=='5'&&s.id!=='6').map(s=><a className={navClass(s.href)} key={s.id} href={s.href} onClick={navigate}>{s.title}</a>)}
         </nav>
       </div>
-      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.2</strong><small>Roadmap + blueprint · planned lessons</small></div></div>
+      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.3</strong><small>{lessons.length} authored lesson · mastery separate</small></div></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
         <button className="menu-button icon-button" type="button" aria-label="Open navigation" onClick={()=>setMenu(true)}>☰</button>
-        <div className="breadcrumb">ACADEMY <span>/</span> {blueprintView?'CLUSTER 1.1 BLUEPRINT':'MASTER ROADMAP'}</div>
+        <div className="breadcrumb">ACADEMY <span>/</span> {selectedLesson?'LESSON '+selectedLesson.id:blueprintView?'CLUSTER 1.1 BLUEPRINT':'MASTER ROADMAP'}</div>
         <div className="search-area">
           <label className="search"><span aria-hidden="true">⌕</span><input aria-label="Search roadmap" type="search" placeholder="Search roadmap or blueprint…" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')setQuery('');}}/></label>
           {query.trim()&&<div className="results" aria-label="Search results"><p>{results.length} result{results.length===1?'':'s'}</p>{results.slice(0,12).map(r=><a key={r.href} href={r.href} onClick={navigate}><small>{r.kind} {r.id}</small>{r.title}</a>)}{results.length===0&&<p>Try a mechanism, such as selectors or transactions.</p>}{results.length>12&&<p>Refine search to see more results.</p>}</div>}
@@ -100,7 +103,7 @@ export default function App() {
         <a className="source-link" href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
       </header>
       <main id="main-content" className="reading-area">
-        {blueprintView?<BlueprintReader/>:<>
+        {selectedLesson?<LessonReader lesson={selectedLesson}/>:blueprintView?<BlueprintReader/>:<>
         <section className="hero" aria-labelledby="hero-title">
           <div className="eyebrow">COURSE 1 · CURRICULUM SPECIFICATION</div>
           <h1 id="hero-title">Production Java &amp; Spring Engineering</h1>
