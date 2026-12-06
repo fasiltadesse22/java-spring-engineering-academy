@@ -89,7 +89,7 @@ export default function App() {
           {roadmap.sections.filter(s=>s.id!=='1'&&s.id!=='5'&&s.id!=='6').map(s=><a className={navClass(s.href)} key={s.id} href={s.href} onClick={navigate}>{s.title}</a>)}
         </nav>
       </div>
-      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.3</strong><small>{lessons.length} authored lesson · mastery separate</small></div></div>
+      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.4</strong><small>{lessons.length} authored lessons · mastery separate</small></div></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -103,7 +103,7 @@ export default function App() {
         <a className="source-link" href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
       </header>
       <main id="main-content" className="reading-area">
-        {selectedLesson?<LessonReader lesson={selectedLesson}/>:blueprintView?<BlueprintReader/>:<>
+        {selectedLesson?<LessonReader key={selectedLesson.id} lesson={selectedLesson}/>:blueprintView?<BlueprintReader/>:<>
         <section className="hero" aria-labelledby="hero-title">
           <div className="eyebrow">COURSE 1 · CURRICULUM SPECIFICATION</div>
           <h1 id="hero-title">Production Java &amp; Spring Engineering</h1>

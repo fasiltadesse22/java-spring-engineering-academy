@@ -24,6 +24,26 @@
       "academyVerifiedHead": "af9f2682749c86a3057e0216b1e17babd0c45321",
       "academyPR": "https://github.com/fasiltadesse22/java-spring-engineering-academy/pull/4",
       "academyCI": "https://github.com/fasiltadesse22/java-spring-engineering-academy/actions/runs/47684710253"
+    },
+    {
+      "id": "1.1.2",
+      "roadmap": "V5.0",
+      "blueprint": "1.1 V1.0",
+      "classification": [
+        "B",
+        "C",
+        "D"
+      ],
+      "projectInherited": "78084151efd70216b50a6e9964ea5ed984411c3c",
+      "projectSha": "403b040d6608bf00cb313ca62ed7eb43fc25c42b",
+      "projectPR": "https://github.com/fasiltadesse22/facilityflow-platform/pull/2",
+      "projectCI": "https://github.com/fasiltadesse22/facilityflow-platform/actions/runs/47685843459",
+      "projectStatus": "BUILD-VERIFIED / RUNTIME-VERIFIED; no application behavior change",
+      "manuscript": "docs/lessons/1.1.2-packages-imports-classpath-modules.md",
+      "evidence": "docs/evidence/1.1.2-E02.md",
+      "academyStatus": "Authored; verify actual CI and merge",
+      "learnerMastery": "UNASSESSED",
+      "nextPart": "1.1.3"
     }
   ]
 }
