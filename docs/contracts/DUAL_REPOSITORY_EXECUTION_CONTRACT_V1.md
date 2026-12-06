@@ -1,0 +1,18 @@
+# Dual-Repository Execution Contract V1
+
+Authority: [V5 roadmap](../roadmap/MASTER_ROADMAP_V5.md), [Cluster 1.1 blueprint](../blueprints/CLUSTER_1_1_JAVA_EXECUTION_BLUEPRINT_V1.md). Academy owns curriculum, canonical manuscripts and UI; [FacilityFlow](https://github.com/fasiltadesse22/facilityflow-platform) owns actual Java source, tests, labs and raw evidence. Independent Git repositories; do not modify other course repos. Methodological references inspected read-only: DS contract blob 2896db71913e66f711a6b38958bd32475eeaa98c; DevOps recovery blob 101e6879b1cc4f9ad1e606ca217a06019c09f477.
+
+## Execution contract
+1. Resolve both live main SHAs or confirmed empty state. Read CURRENT_STATE, ledger, exact roadmap/blueprint part, predecessor evidence, source and tests. Blueprint part IDs differ from roadmap scope anchors. Missing blueprint or contradictory predecessor is a blocker.
+2. Declare problem, mechanism scope, prerequisites, invariants, classification (A persistent evolution, B isolated experiment, C conceptual, D academy), hypothesis, alternatives, evidence and exclusions. No forced code change or future feature.
+3. Implement smallest justified change; preserve good baseline and negative fixtures separately. Verify real build, positive/negative tests and experiment commands. Capture output, exit code, versions, environment and limitations.
+4. Freeze project checkpoint before authoring canonical manuscript with immutable source/evidence links. Distinguish language/JVM guarantees, implementation details, conceptual model and observation. Explain causal mechanism, correctness, failure, alternatives, production implications and unfamiliar transfer. Visuals strengthen rather than replace depth.
+5. Integrate reader, meaningful interactive models, prediction/reveal/reset, accessible equivalents and tests. Technical English 3–5 min, 2–3 interview questions and unfamiliar probes; no answer before attempt. Coding/LLD only when prerequisites met.
+6. Verify clean lockfile install, typecheck, unit tests, build, desktop Chromium, previous lessons and provenance. Mobile not required. Lint where configured. No merge over failed mandatory gates.
+7. Scoped independent branch/PR; verify actual merge/main; append ledger and provenance with actual commit/CI links and next prerequisite. No future self-referential SHA. Registry is authored navigation authority, provenance historical index, ledger summary, actual code/evidence truth. Human mastery unassessed until learner attempt.
+
+## Evidence
+PLANNED/EXPECTED, SOURCE-INSPECTED, BUILD-VERIFIED, RUNTIME-VERIFIED, FAILED, NOT RUN/BLOCKED, UNRESOLVED. Record part, classification, inherited/result SHA or empty/no-change, scope, commands, observed output, environment, tests, limitations, source and CI links, handoff. A green UI check is not Java evidence or learner mastery. Keep private data and secrets out of public repositories. Safe controlled reconstruction of preexisting mechanism only after baseline preservation, dependency analysis and regression verification; no history rewrite or unrelated deletion.
+
+## Boundaries
+Plain Java until justified Spring phase; half-open valid intervals and same-resource active conflict semantics when introduced; no multi-instance guarantee before database enforcement in 6.5. Course 2 distributed architecture, Course 3 infrastructure, Course 4 general English/career; Course 1 Java/Spring implementation and technical communication. No premature external infrastructure or paid services. Assess technical, project, interview and communication independently on 0–4 scale; no aggregate masking correctness.
