@@ -74,6 +74,26 @@
       "academyVerifiedHead": "393422ca9fca9b9d04121b466041199202df87ca",
       "academyPR": "https://github.com/fasiltadesse22/java-spring-engineering-academy/pull/6",
       "academyCI": "https://github.com/fasiltadesse22/java-spring-engineering-academy/actions/runs/47824825933"
+    },
+    {
+      "id": "1.1.4",
+      "roadmap": "V5.0",
+      "blueprint": "1.1 V1.0",
+      "classification": [
+        "B",
+        "C",
+        "D"
+      ],
+      "projectInherited": "835c8132d20ca30553effcf7eb40efd0e80f3610",
+      "projectSha": "ef1a316891be43c2647ef23f347098e873c3ddc0",
+      "projectPR": "https://github.com/fasiltadesse22/facilityflow-platform/pull/4",
+      "projectCI": "https://github.com/fasiltadesse22/facilityflow-platform/actions/runs/47877284892",
+      "projectStatus": "BUILD-VERIFIED / RUNTIME-VERIFIED; core unchanged",
+      "manuscript": "docs/lessons/1.1.4-primitive-values-conversions-overflow.md",
+      "evidence": "docs/evidence/1.1.4-E04.md",
+      "academyStatus": "Authored; verify CI and merge",
+      "learnerMastery": "UNASSESSED",
+      "nextPart": "1.1.5"
     }
   ]
 }

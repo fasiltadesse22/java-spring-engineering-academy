@@ -1,5 +1,9 @@
 # Progress ledger
 
+## Part 1.1.4 — numeric boundaries — 2026-12-07
+
+Inherited academy 940393411f779b77b4a0e3823e5e417b1bb2afc0, project 835c8132d20ca30553effcf7eb40efd0e80f3610. Previous academy post-merge CI 47825206135 completed success. FacilityFlow [PR 4](https://github.com/fasiltadesse22/facilityflow-platform/pull/4) merged ef1a316891be43c2647ef23f347098e873c3ddc0; [CI 47877284892](https://github.com/fasiltadesse22/facilityflow-platform/actions/runs/47877284892) passed clean verify, two JUnit tests, launch, required reports and E01–E04. E04 54 runtime assertions plus five negative compiler controls. B+C+D, core unchanged; prospective ADR-0004. [Evidence](../evidence/1.1.4-E04.md). Canonical manuscript, interactive range and expression model, interview and continuity authored; verify CI/merge before claiming completion. Learner unassessed. Next 1.1.5.
+
 ## Post-merge checkpoint — Part 1.1.3 — 2026-12-07
 
 Academy [PR 6](https://github.com/fasiltadesse22/java-spring-engineering-academy/pull/6) merged 0a5cf40149a004f935117a111c7398003f6dbf9e; main read after merge. [CI 47824825933](https://github.com/fasiltadesse22/java-spring-engineering-academy/actions/runs/47824825933) on 393422ca9fca9b9d04121b466041199202df87ca completed success: npm ci, typecheck, 22 unit tests across 6 files, production build, 14 desktop Chromium tests. No mobile, independent manual visual review or configured lint gate. Roadmap, blueprint and previous manuscript blobs unchanged. FacilityFlow main 835c8132d20ca30553effcf7eb40efd0e80f3610, CI 47823628777, wrapper clean verify, 2 JUnit tests, required XML gate, launch, E01/E02/E03 passed. Core application and original test unchanged. Maven distribution version pinned, digest not independently pinned; exact JDK patch recorded not pinned; Windows wrapper and interactive debugger session not executed. Learner mastery UNASSESSED. Next 1.1.4. Resolve final live main after non-circular documentation update.

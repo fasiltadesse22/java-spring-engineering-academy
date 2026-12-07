@@ -89,7 +89,7 @@ export default function App() {
           {roadmap.sections.filter(s=>s.id!=='1'&&s.id!=='5'&&s.id!=='6').map(s=><a className={navClass(s.href)} key={s.id} href={s.href} onClick={navigate}>{s.title}</a>)}
         </nav>
       </div>
-      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.5</strong><small>{lessons.length} authored lessons · mastery separate</small></div></div>
+      <div className="sidebar-footer"><span className="status-dot"/><div><strong>Academy V0.6</strong><small>{lessons.length} authored lessons · mastery separate</small></div></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
