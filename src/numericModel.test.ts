@@ -1,0 +1,9 @@
+import {describe,it,expect} from 'vitest';
+import {initial,calculate,range,bits,wrap,traceCases} from './numericModel';
+describe('E04 restricted model',()=>{
+ it('distinguishes ordinary, widened and exact int addition',()=>{expect(calculate(initial)).toMatchObject({result:-2147483648n,overflow:true});expect(calculate({...initial,policy:'widened'})).toMatchObject({result:2147483648n,operationKind:'long',overflow:false});expect(calculate({...initial,policy:'checked'})).toMatchObject({exception:true,result:null});});
+ it('uses exact long bounds rather than JS Number',()=>{expect(range('long').max).toBe(9223372036854775807n);expect(calculate({...initial,kind:'long',left:'9223372036854775807'})).toMatchObject({result:-9223372036854775808n,overflow:true});expect(bits(-1n,'long')).toBe('1'.repeat(64));});
+ it('separates promotion and narrowing',()=>{const b={...initial,kind:'byte' as const,left:'120',right:'10'};expect(calculate(b)).toMatchObject({result:130n,operationKind:'int'});expect(calculate({...b,policy:'narrow'})).toMatchObject({result:-126n,narrowing:true,overflow:false});expect(wrap(-1n,'char')).toBe(65535n);});
+ it('models signed division and zero correctly',()=>{expect(calculate({...initial,left:'-7',right:'3',operator:'%'})).toMatchObject({result:-1n});expect(calculate({...initial,right:'0',operator:'/'})).toMatchObject({exception:true});expect(calculate({...initial,left:'-2147483648',right:'-1',operator:'/'})).toMatchObject({result:-2147483648n,overflow:true});expect(calculate({...initial,left:'-2147483648',right:'-1',operator:'/',policy:'checked'})).toMatchObject({exception:true});});
+ it('rejects invalid operands and undefined exact remainder',()=>{expect(calculate({...initial,kind:'byte'})).toHaveProperty('error');expect(calculate({...initial,left:'1.5'})).toHaveProperty('error');expect(calculate({...initial,policy:'checked',operator:'%'})).toHaveProperty('error');expect(traceCases).toHaveLength(7)});
+});
