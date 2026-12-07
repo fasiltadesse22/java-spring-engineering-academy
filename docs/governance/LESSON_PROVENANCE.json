@@ -91,9 +91,13 @@
       "projectStatus": "BUILD-VERIFIED / RUNTIME-VERIFIED; core unchanged",
       "manuscript": "docs/lessons/1.1.4-primitive-values-conversions-overflow.md",
       "evidence": "docs/evidence/1.1.4-E04.md",
-      "academyStatus": "Authored; verify CI and merge",
+      "academyStatus": "BUILD-VERIFIED / DESKTOP-BROWSER-VERIFIED / MERGED",
       "learnerMastery": "UNASSESSED",
-      "nextPart": "1.1.5"
+      "nextPart": "1.1.5",
+      "academyMergeSha": "7b2f28b53318fbd86b477404646a39265341a350",
+      "academyVerifiedHead": "f3be2be10119f44a284274a3472039418f91a8c3",
+      "academyPR": "https://github.com/fasiltadesse22/java-spring-engineering-academy/pull/7",
+      "academyCI": "https://github.com/fasiltadesse22/java-spring-engineering-academy/actions/runs/47879759710"
     }
   ]
 }
